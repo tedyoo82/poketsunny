@@ -631,7 +631,8 @@
       ],
       "quickMoves": [
         "WATER_GUN_FAST",
-        "BITE_FAST"
+        "BITE_FAST",
+        "WATERFALL_FAST"
       ],
       "cinematicMoves": [
         "AQUA_JET",
@@ -2456,7 +2457,8 @@
         "MOONBLAST",
         "METEOR_MASH",
         "SWIFT",
-        "DRAINING_KISS"
+        "DRAINING_KISS",
+        "MYSTICAL_FIRE"
       ],
       "eliteQuickMoves": {
         "POUND_FAST": {
@@ -3910,7 +3912,7 @@
           },
           "combat": {
             "energy": -35,
-            "power": 55,
+            "power": 60,
             "turns": 1,
             "buffs": null
           }
@@ -4746,7 +4748,7 @@
           },
           "combat": {
             "energy": -35,
-            "power": 55,
+            "power": 60,
             "turns": 1,
             "buffs": null
           }
@@ -5342,8 +5344,8 @@
             "Spanish": "Avalancha"
           },
           "combat": {
-            "energy": -45,
-            "power": 75,
+            "energy": -40,
+            "power": 70,
             "turns": 1,
             "buffs": null
           }
@@ -7078,8 +7080,8 @@
             "Spanish": "Avalancha"
           },
           "combat": {
-            "energy": -45,
-            "power": 75,
+            "energy": -40,
+            "power": 70,
             "turns": 1,
             "buffs": null
           }
@@ -8844,7 +8846,8 @@
         "ICE_BEAM",
         "PSYBEAM",
         "SURF",
-        "AQUA_JET"
+        "AQUA_JET",
+        "TRIPLE_AXEL"
       ],
       "eliteQuickMoves": {
         "TACKLE_FAST": {
@@ -9191,12 +9194,15 @@
       ],
       "quickMoves": [
         "THUNDER_SHOCK_FAST",
-        "LOW_KICK_FAST"
+        "LOW_KICK_FAST",
+        "KARATE_CHOP_FAST"
       ],
       "cinematicMoves": [
         "THUNDER_PUNCH",
         "THUNDERBOLT",
-        "THUNDER"
+        "THUNDER",
+        "CROSS_CHOP",
+        "WILD_CHARGE"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -10188,7 +10194,7 @@
           },
           "combat": {
             "energy": -45,
-            "power": 75,
+            "power": 85,
             "turns": 1,
             "buffs": null
           }
@@ -10606,7 +10612,8 @@
       "cinematicMoves": [
         "ANCIENT_POWER",
         "HYDRO_PUMP",
-        "ROCK_BLAST"
+        "ROCK_BLAST",
+        "SCALD"
       ],
       "eliteQuickMoves": {
         "ROCK_THROW_FAST": {
@@ -10636,7 +10643,7 @@
             "Spanish": "Lanzarrocas"
           },
           "combat": {
-            "energy": 5,
+            "energy": 4,
             "power": 8,
             "turns": 2,
             "buffs": null
@@ -10671,8 +10678,8 @@
             "Spanish": "Avalancha"
           },
           "combat": {
-            "energy": -45,
-            "power": 75,
+            "energy": -40,
+            "power": 70,
             "turns": 1,
             "buffs": null
           }
@@ -11466,7 +11473,7 @@
             "Spanish": "Onda Mental"
           },
           "combat": {
-            "energy": -45,
+            "energy": -50,
             "power": 90,
             "turns": 1,
             "buffs": null
@@ -13230,7 +13237,8 @@
       ],
       "quickMoves": [
         "TACKLE_FAST",
-        "CHARGE_BEAM_FAST"
+        "CHARGE_BEAM_FAST",
+        "THUNDER_SHOCK_FAST"
       ],
       "cinematicMoves": [
         "POWER_GEM",
@@ -13475,7 +13483,8 @@
       "evolutions": [],
       "quickMoves": [
         "ROCK_THROW_FAST",
-        "COUNTER_FAST"
+        "COUNTER_FAST",
+        "LOW_KICK_FAST"
       ],
       "cinematicMoves": [
         "STONE_EDGE",
@@ -18619,8 +18628,8 @@
             "Spanish": "Sincrorruido"
           },
           "combat": {
-            "energy": -50,
-            "power": 80,
+            "energy": -35,
+            "power": 65,
             "turns": 1,
             "buffs": null
           }
@@ -19368,7 +19377,8 @@
         "CLOSE_COMBAT",
         "DYNAMIC_PUNCH",
         "SUPER_POWER",
-        "UPPER_HAND"
+        "UPPER_HAND",
+        "CHILLING_WATER"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -21683,7 +21693,8 @@
         "CROSS_POISON",
         "WATER_PULSE",
         "ROCK_BLAST",
-        "LIQUIDATION"
+        "LIQUIDATION",
+        "ROCK_SLIDE"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -22173,7 +22184,7 @@
           },
           "combat": {
             "energy": -35,
-            "power": 55,
+            "power": 60,
             "turns": 1,
             "buffs": null
           }
@@ -23121,7 +23132,8 @@
       "cinematicMoves": [
         "STONE_EDGE",
         "ZAP_CANNON",
-        "FOCUS_BLAST"
+        "FOCUS_BLAST",
+        "METEOR_BEAM"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": {
@@ -23195,7 +23207,8 @@
       "cinematicMoves": [
         "BLIZZARD",
         "EARTHQUAKE",
-        "FOCUS_BLAST"
+        "FOCUS_BLAST",
+        "ICE_BEAM"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": {
@@ -24483,7 +24496,8 @@
         "BRAVE_BIRD",
         "HEAT_WAVE",
         "CLOSE_COMBAT",
-        "FLY"
+        "FLY",
+        "BLAZE_KICK"
       ],
       "eliteQuickMoves": {
         "GUST_FAST": {
@@ -27531,7 +27545,8 @@
         "ENERGY_BALL",
         "OUTRAGE",
         "WEATHER_BALL_ICE",
-        "ICY_WIND"
+        "ICY_WIND",
+        "CHILLING_WATER"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -28612,8 +28627,8 @@
             "Spanish": "Sincrorruido"
           },
           "combat": {
-            "energy": -50,
-            "power": 80,
+            "energy": -35,
+            "power": 65,
             "turns": 1,
             "buffs": null
           }
@@ -31473,7 +31488,7 @@
           },
           "combat": {
             "energy": -35,
-            "power": 55,
+            "power": 60,
             "turns": 1,
             "buffs": null
           }
@@ -32848,13 +32863,15 @@
       "evolutions": [],
       "quickMoves": [
         "WATER_GUN_FAST",
-        "ROCK_THROW_FAST"
+        "ROCK_THROW_FAST",
+        "LOW_KICK_FAST"
       ],
       "cinematicMoves": [
         "SURF",
         "ANCIENT_POWER",
         "BODY_SLAM",
-        "LIQUIDATION"
+        "LIQUIDATION",
+        "ROCK_SLIDE"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -34624,12 +34641,15 @@
       ],
       "quickMoves": [
         "ACID_FAST",
-        "SPARK_FAST"
+        "SPARK_FAST",
+        "VOLT_SWITCH_FAST"
       ],
       "cinematicMoves": [
         "CRUNCH",
         "THUNDERBOLT",
-        "DISCHARGE"
+        "DISCHARGE",
+        "AQUA_TAIL",
+        "LUNGE"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -34670,7 +34690,9 @@
         "THUNDERBOLT",
         "ACID_SPRAY",
         "DRAGON_CLAW",
-        "LIQUIDATION"
+        "LIQUIDATION",
+        "LUNGE",
+        "PSYCHIC_FANGS"
       ],
       "eliteQuickMoves": {
         "VOLT_SWITCH_FAST": {
@@ -35210,7 +35232,8 @@
         "ICE_PUNCH",
         "SURF",
         "PLAY_ROUGH",
-        "LIQUIDATION"
+        "LIQUIDATION",
+        "BRICK_BREAK"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -36230,7 +36253,7 @@
           },
           "combat": {
             "energy": -35,
-            "power": 55,
+            "power": 60,
             "turns": 1,
             "buffs": null
           }
@@ -37967,7 +37990,8 @@
       "cinematicMoves": [
         "FLAME_CHARGE",
         "FLAMETHROWER",
-        "CRUNCH"
+        "CRUNCH",
+        "SWIFT"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -38011,7 +38035,8 @@
         "FLAME_CHARGE",
         "SOLAR_BEAM",
         "DARK_PULSE",
-        "OVERHEAT"
+        "OVERHEAT",
+        "SWIFT"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -39275,7 +39300,8 @@
         "STOMP",
         "ANCIENT_POWER",
         "DRAGON_CLAW",
-        "ROCK_TOMB"
+        "ROCK_TOMB",
+        "PSYCHIC_FANGS"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -40115,7 +40141,8 @@
         "EARTHQUAKE",
         "BODY_SLAM",
         "MIRROR_COAT",
-        "ICY_WIND"
+        "ICY_WIND",
+        "CHILLING_WATER"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -43001,7 +43028,8 @@
         "SAND_TOMB",
         "SHADOW_BALL",
         "EARTH_POWER",
-        "SCORCHING_SANDS"
+        "SCORCHING_SANDS",
+        "CHILLING_WATER"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -43034,7 +43062,8 @@
       "hasGigantamax": false,
       "evolutions": [],
       "quickMoves": [
-        "COUNTER_FAST"
+        "COUNTER_FAST",
+        "SOAK_FAST"
       ],
       "cinematicMoves": [
         "MIRROR_COAT"
@@ -43414,7 +43443,8 @@
         "OUTRAGE",
         "DRAGON_PULSE",
         "FLY",
-        "SWIFT"
+        "SWIFT",
+        "HEAT_WAVE"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -46266,11 +46296,14 @@
       "evolutions": [],
       "quickMoves": [
         "SPARK_FAST",
-        "BITE_FAST"
+        "BITE_FAST",
+        "VOLT_SWITCH_FAST"
       ],
       "cinematicMoves": [
         "CRUNCH",
-        "THUNDER"
+        "THUNDER",
+        "DIG",
+        "PSYCHIC_FANGS"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -50814,7 +50847,8 @@
       "cinematicMoves": [
         "ROCK_BLAST",
         "ROCK_TOMB",
-        "ANCIENT_POWER"
+        "ANCIENT_POWER",
+        "DYNAMIC_PUNCH"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
@@ -52522,7 +52556,8 @@
       "cinematicMoves": [
         "AERIAL_ACE",
         "BRAVE_BIRD",
-        "UPPER_HAND"
+        "UPPER_HAND",
+        "TRIPLE_AXEL"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
