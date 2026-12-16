@@ -28779,7 +28779,7 @@
       "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm478.icon.png",
       "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm478.s.icon.png",
       "pokemonClass": "",
-      "hasMega": false,
+      "hasMega": true,
       "hasGigantamax": false,
       "evolutions": [],
       "quickMoves": [
