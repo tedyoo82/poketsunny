@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포켓몬 GO 가이드 — 타입 상성표·스펙 랭킹 | 포케써니</title>
+  <meta name="description" content="포켓몬GO 타입 상성표(18타입, GO 배율 1.6/0.625/0.39 기준)와 스펙 TOP 100 랭킹을 제공합니다. 레이드·PvP 포켓몬 선택에 도움이 되는 데이터 가이드." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pokesunny.com/guide/index.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="포케써니" />
+  <meta property="og:title" content="포케써니 | 포켓몬 GO 가이드 — 타입 상성표·스펙 랭킹 | 포케써니" />
+  <meta property="og:description" content="포켓몬GO 타입 상성표(18타입, GO 배율 1.6/0.625/0.39 기준)와 스펙 TOP 100 랭킹을 제공합니다. 레이드·PvP 포켓몬 선택에 도움이 되는 데이터 가이드." />
+  <meta property="og:url" content="https://pokesunny.com/guide/index.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0f; --card: #14141c; --card-border: #2a2a3a;
+      --text: #e8e8f0; --text-dim: #9898a8; --accent: #f8d030;
+      --font-main: "Noto Sans KR", Poppins, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: var(--font-main); background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .header { background: rgba(20,20,28,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--card-border); padding: 0.75rem 1.5rem; position: sticky; top: 0; z-index: 100; }
+    .header__inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-family: Poppins, var(--font-main); font-weight: 800; font-size: 1.35rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+    .brand__ball { width: 28px; height: 28px; background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b); border-radius: 50%; display: inline-block; box-shadow: 0 0 8px rgba(255,107,107,0.5); }
+    .nav { display: flex; gap: 1.25rem; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav a { color: var(--text-dim); }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    main { flex: 1; max-width: 1000px; margin: 0 auto; width: 100%; padding: 2rem 1.5rem; }
+    .section-title { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--card-border); display: flex; align-items: center; gap: 0.5rem; }
+    .type-badge { padding: 0.3rem 0.85rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .page-nav { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); }
+    .nav-link { padding: 0.6rem 1.2rem; border: 1px solid var(--card-border); border-radius: 10px; font-size: 0.9rem; color: var(--text-dim); }
+    .nav-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    footer { text-align: center; padding: 1.5rem; font-size: 0.82rem; color: var(--text-dim); border-top: 1px solid var(--card-border); margin-top: 2rem; }
+    footer a { color: var(--text-dim); }
+    @media (max-width: 600px) { main { padding: 1rem; } .nav { gap: 0.8rem; font-size: 0.82rem; } }
+
+    h1 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+    .lead { color: var(--text-dim); margin-bottom: 2rem; font-size: 0.95rem; }
+    .type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+    .type-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+    .type-card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+    .type-card__emoji { font-size: 1.6rem; }
+    .type-card__name { font-weight: 800; font-size: 1.05rem; }
+    .type-card__count { color: var(--text-dim); font-size: 0.8rem; }
+    .rank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+    .rank-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.1rem; }
+    .rank-card:hover { border-color: var(--accent); text-decoration: none; }
+    .rank-card__title { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+    .rank-card__desc { color: var(--text-dim); font-size: 0.83rem; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="https://pokesunny.com/index.html">
+        <span class="brand__ball"></span>
+        <span>포케써니</span>
+      </a>
+      <nav class="nav">
+        <a href="https://pokesunny.com/index.html">홈</a>
+        <a href="https://pokesunny.com/pokemon.html">포켓몬 사전</a>
+        <a href="https://pokesunny.com/guide/index.html">가이드</a>
+        <a href="https://pokesunny.com/events/index.html">이벤트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>📚 포켓몬 GO 가이드</h1>
+    <p class="lead">레이드·PvP에 도움이 되는 데이터 가이드 모음. Pokémon GO 공식 타입 배율(1.6배 / 0.625배 / 0.39배) 기준으로 작성했습니다.</p>
+
+    <div class="section-title">⚔️ 타입 상성표 (18타입)</div>
+    <div class="type-grid">
+      <a class="type-card" href="type-normal.html" style="border-color:#A8A87844;"><span class="type-card__emoji">⚪</span><span class="type-card__name" style="color:#A8A878;">노말</span><span class="type-card__count">131마리</span></a>
+<a class="type-card" href="type-fire.html" style="border-color:#F0803044;"><span class="type-card__emoji">🔥</span><span class="type-card__name" style="color:#F08030;">불꽃</span><span class="type-card__count">81마리</span></a>
+<a class="type-card" href="type-water.html" style="border-color:#6890F044;"><span class="type-card__emoji">💧</span><span class="type-card__name" style="color:#6890F0;">물</span><span class="type-card__count">153마리</span></a>
+<a class="type-card" href="type-electric.html" style="border-color:#F8D03044;"><span class="type-card__emoji">⚡</span><span class="type-card__name" style="color:#F8D030;">전기</span><span class="type-card__count">69마리</span></a>
+<a class="type-card" href="type-grass.html" style="border-color:#78C85044;"><span class="type-card__emoji">🌿</span><span class="type-card__name" style="color:#78C850;">풀</span><span class="type-card__count">127마리</span></a>
+<a class="type-card" href="type-ice.html" style="border-color:#98D8D844;"><span class="type-card__emoji">❄️</span><span class="type-card__name" style="color:#98D8D8;">얼음</span><span class="type-card__count">48마리</span></a>
+<a class="type-card" href="type-fighting.html" style="border-color:#FF800044;"><span class="type-card__emoji">🥊</span><span class="type-card__name" style="color:#FF8000;">격투</span><span class="type-card__count">73마리</span></a>
+<a class="type-card" href="type-poison.html" style="border-color:#A838F844;"><span class="type-card__emoji">☠️</span><span class="type-card__name" style="color:#A838F8;">독</span><span class="type-card__count">83마리</span></a>
+<a class="type-card" href="type-ground.html" style="border-color:#E8CB6844;"><span class="type-card__emoji">🏔️</span><span class="type-card__name" style="color:#E8CB68;">땅</span><span class="type-card__count">75마리</span></a>
+<a class="type-card" href="type-flying.html" style="border-color:#A890FF44;"><span class="type-card__emoji">🕊️</span><span class="type-card__name" style="color:#A890FF;">비행</span><span class="type-card__count">109마리</span></a>
+<a class="type-card" href="type-psychic.html" style="border-color:#F8588844;"><span class="type-card__emoji">🔮</span><span class="type-card__name" style="color:#F85888;">에스퍼</span><span class="type-card__count">102마리</span></a>
+<a class="type-card" href="type-bug.html" style="border-color:#A8B82044;"><span class="type-card__emoji">🐛</span><span class="type-card__name" style="color:#A8B820;">벌레</span><span class="type-card__count">92마리</span></a>
+<a class="type-card" href="type-rock.html" style="border-color:#B8A03844;"><span class="type-card__emoji">🪨</span><span class="type-card__name" style="color:#B8A038;">바위</span><span class="type-card__count">74마리</span></a>
+<a class="type-card" href="type-ghost.html" style="border-color:#70589844;"><span class="type-card__emoji">👻</span><span class="type-card__name" style="color:#705898;">고스트</span><span class="type-card__count">64마리</span></a>
+<a class="type-card" href="type-dragon.html" style="border-color:#7038F844;"><span class="type-card__emoji">🐉</span><span class="type-card__name" style="color:#7038F8;">드래곤</span><span class="type-card__count">70마리</span></a>
+<a class="type-card" href="type-dark.html" style="border-color:#5A5A7244;"><span class="type-card__emoji">🌑</span><span class="type-card__name" style="color:#5A5A72;">악</span><span class="type-card__count">0마리</span></a>
+<a class="type-card" href="type-steel.html" style="border-color:#B8B8D044;"><span class="type-card__emoji">⚙️</span><span class="type-card__name" style="color:#B8B8D0;">강철</span><span class="type-card__count">67마리</span></a>
+<a class="type-card" href="type-fairy.html" style="border-color:#EE99AC44;"><span class="type-card__emoji">🧚</span><span class="type-card__name" style="color:#EE99AC;">페어리</span><span class="type-card__count">64마리</span></a>
+
+    </div>
+
+    <div class="section-title">🏆 스펙 랭킹 TOP 100</div>
+    <div class="rank-grid">
+      <a class="rank-card" href="ranking-total.html">
+        <div class="rank-card__title">💪 종합 스펙</div>
+        <div class="rank-card__desc">체력+공격력+방어력 합계 기준</div>
+      </a>
+      <a class="rank-card" href="ranking-attack.html">
+        <div class="rank-card__title">⚔️ 공격력</div>
+        <div class="rank-card__desc">어택 스펙 기준</div>
+      </a>
+      <a class="rank-card" href="ranking-defense.html">
+        <div class="rank-card__title">🛡️ 방어력</div>
+        <div class="rank-card__desc">디펜스 스펙 기준</div>
+      </a>
+      <a class="rank-card" href="ranking-hp.html">
+        <div class="rank-card__title">❤️ 체력</div>
+        <div class="rank-card__desc">HP(스테미나) 스펙 기준</div>
+      </a>
+    </div>
+
+    <div class="page-nav">
+      <a href="../index.html" class="nav-link">&larr; 홈</a>
+      <a href="../pokemon.html" class="nav-link">포켓몬 사전 &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 포케써니 · 데이터 제공: <a href="https://pokemon-go-api.github.io" target="_blank" rel="noopener">Pokémon GO API</a> · 타입 상성: Pokémon GO 공식 배율</p>
+  </footer>
+</body>
+</html>

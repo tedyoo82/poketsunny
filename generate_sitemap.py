@@ -9,6 +9,7 @@ BASE_URL = "https://pokesunny.com"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 POKEDEX_DIR = os.path.join(BASE_DIR, "pokedex")
 EVENTS_DIR = os.path.join(BASE_DIR, "events")
+GUIDE_DIR = os.path.join(BASE_DIR, "guide")
 
 
 def url_entry(loc: str, lastmod: str, changefreq: str, priority: str) -> str:
@@ -41,6 +42,15 @@ def generate_sitemap():
             continue
         lines.append(url_entry(f"{BASE_URL}/events/{filename}", today, "weekly", "0.7"))
 
+    # 가이드 페이지 (허브 + 타입 상성표 + 랭킹)
+    guide_pages = sorted(glob.glob(os.path.join(GUIDE_DIR, "*.html")))
+    for page in guide_pages:
+        filename = os.path.basename(page)
+        if filename == "index.html":
+            lines.append(url_entry(f"{BASE_URL}/guide/index.html", today, "weekly", "0.8"))
+        else:
+            lines.append(url_entry(f"{BASE_URL}/guide/{filename}", today, "monthly", "0.7"))
+
     # 포켓몬 개별 페이지
     poke_pages = sorted(glob.glob(os.path.join(POKEDEX_DIR, "pokemon-*.html")))
     for page in poke_pages:
@@ -55,7 +65,7 @@ def generate_sitemap():
 
     print(
         f"Generated sitemap.xml: {len(event_pages) - 1} event pages + "
-        f"{len(poke_pages)} Pokémon pages"
+        f"{len(guide_pages)} guide pages + {len(poke_pages)} Pokémon pages"
     )
 
 

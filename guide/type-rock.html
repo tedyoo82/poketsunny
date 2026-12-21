@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바위 타입 상성표 — 약점·강점 한눈에 | 포케써니</title>
+  <meta name="description" content="포켓몬GO 바위 타입 상성 정리. 바위 공격은 불꽃·얼음·비행·벌레에 1.6배, 격투·땅·강철에 0.625배. 바위 타입 포켓몬 74마리 목록 포함." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pokesunny.com/guide/type-rock.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="포케써니" />
+  <meta property="og:title" content="포케써니 | 바위 타입 상성표 — 약점·강점 한눈에 | 포케써니" />
+  <meta property="og:description" content="포켓몬GO 바위 타입 상성 정리. 바위 공격은 불꽃·얼음·비행·벌레에 1.6배, 격투·땅·강철에 0.625배. 바위 타입 포켓몬 74마리 목록 포함." />
+  <meta property="og:url" content="https://pokesunny.com/guide/type-rock.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0f; --card: #14141c; --card-border: #2a2a3a;
+      --text: #e8e8f0; --text-dim: #9898a8; --accent: #f8d030;
+      --font-main: "Noto Sans KR", Poppins, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: var(--font-main); background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .header { background: rgba(20,20,28,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--card-border); padding: 0.75rem 1.5rem; position: sticky; top: 0; z-index: 100; }
+    .header__inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-family: Poppins, var(--font-main); font-weight: 800; font-size: 1.35rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+    .brand__ball { width: 28px; height: 28px; background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b); border-radius: 50%; display: inline-block; box-shadow: 0 0 8px rgba(255,107,107,0.5); }
+    .nav { display: flex; gap: 1.25rem; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav a { color: var(--text-dim); }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    main { flex: 1; max-width: 1000px; margin: 0 auto; width: 100%; padding: 2rem 1.5rem; }
+    .section-title { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--card-border); display: flex; align-items: center; gap: 0.5rem; }
+    .type-badge { padding: 0.3rem 0.85rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .page-nav { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); }
+    .nav-link { padding: 0.6rem 1.2rem; border: 1px solid var(--card-border); border-radius: 10px; font-size: 0.9rem; color: var(--text-dim); }
+    .nav-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    footer { text-align: center; padding: 1.5rem; font-size: 0.82rem; color: var(--text-dim); border-top: 1px solid var(--card-border); margin-top: 2rem; }
+    footer a { color: var(--text-dim); }
+    @media (max-width: 600px) { main { padding: 1rem; } .nav { gap: 0.8rem; font-size: 0.82rem; } }
+
+    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .lead { color: var(--text-dim); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .chart-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .chart-card h2 { font-size: 1.05rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chart-note { color: var(--text-dim); font-size: 0.85rem; margin-top: 0.75rem; }
+    .none { color: var(--text-dim); font-size: 0.88rem; }
+    .mon-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--card-border); }
+    .mon-row:hover { background: #1a1a26; text-decoration: none; border-radius: 8px; }
+    .mon-img { width: 44px; height: 44px; object-fit: contain; }
+    .mon-name { font-weight: 600; color: var(--text); min-width: 90px; }
+    .mon-types { display: flex; gap: 0.35rem; flex: 1; }
+    .mon-stats { color: var(--text-dim); font-size: 0.85rem; }
+    .type-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .type-chip { padding: 0.35rem 0.8rem; background: #1e1e2e; border: 1px solid var(--card-border); border-radius: 20px; font-size: 0.85rem; color: var(--text-dim); }
+    .type-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    @media (max-width: 600px) { h1 { font-size: 1.25rem; } .mon-name { min-width: 70px; font-size: 0.9rem; } .mon-stats { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="https://pokesunny.com/index.html">
+        <span class="brand__ball"></span>
+        <span>포케써니</span>
+      </a>
+      <nav class="nav">
+        <a href="https://pokesunny.com/index.html">홈</a>
+        <a href="https://pokesunny.com/pokemon.html">포켓몬 사전</a>
+        <a href="https://pokesunny.com/guide/index.html">가이드</a>
+        <a href="https://pokesunny.com/events/index.html">이벤트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>🪨 바위 타입 상성표</h1>
+    <p class="lead">포켓몬GO 바위 타입의 공격·방어 상성을 한눈에 확인하세요. Pokémon GO 배율(1.6배 / 0.625배 / 0.39배) 기준입니다.</p>
+
+    <div class="chart-card">
+      <h2>⚔️ 바위 타입으로 공격할 때</h2>
+      <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:0.5rem;">효과가 굉장하다 (1.6배)</p>
+      <div class="badge-row"><span class="type-badge" style="background-color:#F0803022;color:#F08030;border:1px solid #F0803055;">🔥 불꽃</span> <span class="type-badge" style="background-color:#98D8D822;color:#98D8D8;border:1px solid #98D8D855;">❄️ 얼음</span> <span class="type-badge" style="background-color:#A890FF22;color:#A890FF;border:1px solid #A890FF55;">🕊️ 비행</span> <span class="type-badge" style="background-color:#A8B82022;color:#A8B820;border:1px solid #A8B82055;">🐛 벌레</span></div>
+      <p style="font-size:0.88rem;color:var(--text-dim);margin:0.75rem 0 0.5rem;">효과가 별로다 (0.625배)</p>
+      <div class="badge-row"><span class="type-badge" style="background-color:#FF800022;color:#FF8000;border:1px solid #FF800055;">🥊 격투</span> <span class="type-badge" style="background-color:#E8CB6822;color:#E8CB68;border:1px solid #E8CB6855;">🏔️ 땅</span> <span class="type-badge" style="background-color:#B8B8D022;color:#B8B8D0;border:1px solid #B8B8D055;">⚙️ 강철</span></div>
+      
+    </div>
+
+    <div class="chart-card">
+      <h2>🛡️ 바위 타입이 방어할 때</h2>
+      <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:0.5rem;">이 타입에 1.6배로 강한 공격</p>
+      <div class="badge-row"><span class="type-badge" style="background-color:#6890F022;color:#6890F0;border:1px solid #6890F055;">💧 물</span> <span class="type-badge" style="background-color:#78C85022;color:#78C850;border:1px solid #78C85055;">🌿 풀</span> <span class="type-badge" style="background-color:#FF800022;color:#FF8000;border:1px solid #FF800055;">🥊 격투</span> <span class="type-badge" style="background-color:#E8CB6822;color:#E8CB68;border:1px solid #E8CB6855;">🏔️ 땅</span> <span class="type-badge" style="background-color:#B8B8D022;color:#B8B8D0;border:1px solid #B8B8D055;">⚙️ 강철</span></div>
+      <p style="font-size:0.88rem;color:var(--text-dim);margin:0.75rem 0 0.5rem;">이 타입이 0.625배로 막아내는 공격</p>
+      <div class="badge-row"><span class="type-badge" style="background-color:#A8A87822;color:#A8A878;border:1px solid #A8A87855;">⚪ 노말</span> <span class="type-badge" style="background-color:#F0803022;color:#F08030;border:1px solid #F0803055;">🔥 불꽃</span> <span class="type-badge" style="background-color:#A838F822;color:#A838F8;border:1px solid #A838F855;">☠️ 독</span> <span class="type-badge" style="background-color:#A890FF22;color:#A890FF;border:1px solid #A890FF55;">🕊️ 비행</span></div>
+    </div>
+
+    <div class="section-title">📖 바위 타입 포켓몬 74마리 <span style="font-size:0.8rem;color:var(--text-dim);font-weight:400;">(종합 스펙 순, 상위 40마리)</span></div>
+    <a class="mon-row" href="../pokedex/pokemon-793-nihilego.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm793.icon.png" alt="텅비드" loading="lazy" class="mon-img" /><span class="mon-name">텅비드</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#A838F822;color:#A838F8;border:1px solid #A838F855;">☠️ 독</span></span><span class="mon-stats">합계 699</span></a>
+<a class="mon-row" href="../pokedex/pokemon-248-tyranitar.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm248.icon.png" alt="마기라스" loading="lazy" class="mon-img" /><span class="mon-name">마기라스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#88888822;color:#888888;border:1px solid #88888855;">❓ DARK</span></span><span class="mon-stats">합계 683</span></a>
+<a class="mon-row" href="../pokedex/pokemon-464-rhyperior.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm464.icon.png" alt="거대코뿌리" loading="lazy" class="mon-img" /><span class="mon-name">거대코뿌리</span><span class="mon-types"><span class="type-badge" style="background-color:#E8CB6822;color:#E8CB68;border:1px solid #E8CB6855;">🏔️ 땅</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 682</span></a>
+<a class="mon-row" href="../pokedex/pokemon-377-regirock.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm377.icon.png" alt="레지락" loading="lazy" class="mon-img" /><span class="mon-name">레지락</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 678</span></a>
+<a class="mon-row" href="../pokedex/pokemon-995-ironthorns.html"><span class="mon-name">무쇠가시</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#F8D03022;color:#F8D030;border:1px solid #F8D03055;">⚡ 전기</span></span><span class="mon-stats">합계 675</span></a>
+<a class="mon-row" href="../pokedex/pokemon-805-stakataka.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm805.icon.png" alt="차곡차곡" loading="lazy" class="mon-img" /><span class="mon-name">차곡차곡</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#B8B8D022;color:#B8B8D0;border:1px solid #B8B8D055;">⚙️ 강철</span></span><span class="mon-stats">합계 667</span></a>
+<a class="mon-row" href="../pokedex/pokemon-639-terrakion.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm639.icon.png" alt="테라키온" loading="lazy" class="mon-img" /><span class="mon-name">테라키온</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#FF800022;color:#FF8000;border:1px solid #FF800055;">🥊 격투</span></span><span class="mon-stats">합계 661</span></a>
+<a class="mon-row" href="../pokedex/pokemon-874-stonjourner.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm874.icon.png" alt="돌헨진" loading="lazy" class="mon-img" /><span class="mon-name">돌헨진</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 629</span></a>
+<a class="mon-row" href="../pokedex/pokemon-306-aggron.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm306.icon.png" alt="보스로라" loading="lazy" class="mon-img" /><span class="mon-name">보스로라</span><span class="mon-types"><span class="type-badge" style="background-color:#B8B8D022;color:#B8B8D0;border:1px solid #B8B8D055;">⚙️ 강철</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 627</span></a>
+<a class="mon-row" href="../pokedex/pokemon-112-rhydon.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm112.icon.png" alt="코뿌리" loading="lazy" class="mon-img" /><span class="mon-name">코뿌리</span><span class="mon-types"><span class="type-badge" style="background-color:#E8CB6822;color:#E8CB68;border:1px solid #E8CB6855;">🏔️ 땅</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 626</span></a>
+<a class="mon-row" href="../pokedex/pokemon-526-gigalith.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm526.icon.png" alt="기가이어스" loading="lazy" class="mon-img" /><span class="mon-name">기가이어스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 625</span></a>
+<a class="mon-row" href="../pokedex/pokemon-409-rampardos.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm409.icon.png" alt="램펄드" loading="lazy" class="mon-img" /><span class="mon-name">램펄드</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 623</span></a>
+<a class="mon-row" href="../pokedex/pokemon-970-glimmora.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm970.icon.png" alt="킬라플로르" loading="lazy" class="mon-img" /><span class="mon-name">킬라플로르</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#A838F822;color:#A838F8;border:1px solid #A838F855;">☠️ 독</span></span><span class="mon-stats">합계 618</span></a>
+<a class="mon-row" href="../pokedex/pokemon-699-aurorus.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm699.icon.png" alt="아마루르가" loading="lazy" class="mon-img" /><span class="mon-name">아마루르가</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#98D8D822;color:#98D8D8;border:1px solid #98D8D855;">❄️ 얼음</span></span><span class="mon-stats">합계 614</span></a>
+<a class="mon-row" href="../pokedex/pokemon-567-archeops.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm567.icon.png" alt="아케오스" loading="lazy" class="mon-img" /><span class="mon-name">아케오스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#A890FF22;color:#A890FF;border:1px solid #A890FF55;">🕊️ 비행</span></span><span class="mon-stats">합계 612</span></a>
+<a class="mon-row" href="../pokedex/pokemon-719-diancie.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm719.icon.png" alt="디안시" loading="lazy" class="mon-img" /><span class="mon-name">디안시</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#EE99AC22;color:#EE99AC;border:1px solid #EE99AC55;">🧚 페어리</span></span><span class="mon-stats">합계 612</span></a>
+<a class="mon-row" href="../pokedex/pokemon-697-tyrantrum.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm697.icon.png" alt="견고라스" loading="lazy" class="mon-img" /><span class="mon-name">견고라스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#7038F822;color:#7038F8;border:1px solid #7038F855;">🐉 드래곤</span></span><span class="mon-stats">합계 611</span></a>
+<a class="mon-row" href="../pokedex/pokemon-1022-ironboulder.html"><span class="mon-name">무쇠암석</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#F8588822;color:#F85888;border:1px solid #F8588855;">🔮 에스퍼</span></span><span class="mon-stats">합계 611</span></a>
+<a class="mon-row" href="../pokedex/pokemon-934-garganacl.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm934.icon.png" alt="콜로솔트" loading="lazy" class="mon-img" /><span class="mon-name">콜로솔트</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 608</span></a>
+<a class="mon-row" href="../pokedex/pokemon-76-golem.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm76.icon.png" alt="딱구리" loading="lazy" class="mon-img" /><span class="mon-name">딱구리</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#E8CB6822;color:#E8CB68;border:1px solid #E8CB6855;">🏔️ 땅</span></span><span class="mon-stats">합계 599</span></a>
+<a class="mon-row" href="../pokedex/pokemon-900-kleavor.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm900.icon.png" alt="사마자르" loading="lazy" class="mon-img" /><span class="mon-name">사마자르</span><span class="mon-types"><span class="type-badge" style="background-color:#A8B82022;color:#A8B820;border:1px solid #A8B82055;">🐛 벌레</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 599</span></a>
+<a class="mon-row" href="../pokedex/pokemon-369-relicanth.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm369.icon.png" alt="시라칸" loading="lazy" class="mon-img" /><span class="mon-name">시라칸</span><span class="mon-types"><span class="type-badge" style="background-color:#6890F022;color:#6890F0;border:1px solid #6890F055;">💧 물</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 590</span></a>
+<a class="mon-row" href="../pokedex/pokemon-839-coalossal.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm839.icon.png" alt="석탄산" loading="lazy" class="mon-img" /><span class="mon-name">석탄산</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#F0803022;color:#F08030;border:1px solid #F0803055;">🔥 불꽃</span></span><span class="mon-stats">합계 586</span></a>
+<a class="mon-row" href="../pokedex/pokemon-834-drednaw.html"><span class="mon-name">갈가부기</span><span class="mon-types"><span class="type-badge" style="background-color:#6890F022;color:#6890F0;border:1px solid #6890F055;">💧 물</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 584</span></a>
+<a class="mon-row" href="../pokedex/pokemon-139-omastar.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm139.icon.png" alt="암스타" loading="lazy" class="mon-img" /><span class="mon-name">암스타</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#6890F022;color:#6890F0;border:1px solid #6890F055;">💧 물</span></span><span class="mon-stats">합계 580</span></a>
+<a class="mon-row" href="../pokedex/pokemon-348-armaldo.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm348.icon.png" alt="아말도" loading="lazy" class="mon-img" /><span class="mon-name">아말도</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#A8B82022;color:#A8B820;border:1px solid #A8B82055;">🐛 벌레</span></span><span class="mon-stats">합계 577</span></a>
+<a class="mon-row" href="../pokedex/pokemon-689-barbaracle.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm689.icon.png" alt="거북손데스" loading="lazy" class="mon-img" /><span class="mon-name">거북손데스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#6890F022;color:#6890F0;border:1px solid #6890F055;">💧 물</span></span><span class="mon-stats">합계 575</span></a>
+<a class="mon-row" href="../pokedex/pokemon-142-aerodactyl.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm142.icon.png" alt="프테라" loading="lazy" class="mon-img" /><span class="mon-name">프테라</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#A890FF22;color:#A890FF;border:1px solid #A890FF55;">🕊️ 비행</span></span><span class="mon-stats">합계 570</span></a>
+<a class="mon-row" href="../pokedex/pokemon-565-carracosta.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm565.icon.png" alt="늑골라" loading="lazy" class="mon-img" /><span class="mon-name">늑골라</span><span class="mon-types"><span class="type-badge" style="background-color:#6890F022;color:#6890F0;border:1px solid #6890F055;">💧 물</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 568</span></a>
+<a class="mon-row" href="../pokedex/pokemon-476-probopass.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm476.icon.png" alt="대코파스" loading="lazy" class="mon-img" /><span class="mon-name">대코파스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#B8B8D022;color:#B8B8D0;border:1px solid #B8B8D055;">⚙️ 강철</span></span><span class="mon-stats">합계 565</span></a>
+<a class="mon-row" href="../pokedex/pokemon-141-kabutops.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm141.icon.png" alt="투구푸스" loading="lazy" class="mon-img" /><span class="mon-name">투구푸스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#6890F022;color:#6890F0;border:1px solid #6890F055;">💧 물</span></span><span class="mon-stats">합계 561</span></a>
+<a class="mon-row" href="../pokedex/pokemon-558-crustle.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm558.icon.png" alt="암팰리스" loading="lazy" class="mon-img" /><span class="mon-name">암팰리스</span><span class="mon-types"><span class="type-badge" style="background-color:#A8B82022;color:#A8B820;border:1px solid #A8B82055;">🐛 벌레</span> <span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 560</span></a>
+<a class="mon-row" href="../pokedex/pokemon-745-lycanroc.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm745.fMIDDAY.icon.png" alt="루가루암" loading="lazy" class="mon-img" /><span class="mon-name">루가루암</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 552</span></a>
+<a class="mon-row" href="../pokedex/pokemon-346-cradily.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm346.icon.png" alt="릴리요" loading="lazy" class="mon-img" /><span class="mon-name">릴리요</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#78C85022;color:#78C850;border:1px solid #78C85055;">🌿 풀</span></span><span class="mon-stats">합계 546</span></a>
+<a class="mon-row" href="../pokedex/pokemon-950-klawf.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm950.icon.png" alt="절벼게" loading="lazy" class="mon-img" /><span class="mon-name">절벼게</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 541</span></a>
+<a class="mon-row" href="../pokedex/pokemon-337-lunatone.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm337.icon.png" alt="루나톤" loading="lazy" class="mon-img" /><span class="mon-name">루나톤</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#F8588822;color:#F85888;border:1px solid #F8588855;">🔮 에스퍼</span></span><span class="mon-stats">합계 538</span></a>
+<a class="mon-row" href="../pokedex/pokemon-338-solrock.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm338.icon.png" alt="솔록" loading="lazy" class="mon-img" /><span class="mon-name">솔록</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#F8588822;color:#F85888;border:1px solid #F8588855;">🔮 에스퍼</span></span><span class="mon-stats">합계 538</span></a>
+<a class="mon-row" href="../pokedex/pokemon-411-bastiodon.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm411.icon.png" alt="바리톱스" loading="lazy" class="mon-img" /><span class="mon-name">바리톱스</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#B8B8D022;color:#B8B8D0;border:1px solid #B8B8D055;">⚙️ 강철</span></span><span class="mon-stats">합계 535</span></a>
+<a class="mon-row" href="../pokedex/pokemon-703-carbink.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm703.icon.png" alt="멜리시" loading="lazy" class="mon-img" /><span class="mon-name">멜리시</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span> <span class="type-badge" style="background-color:#EE99AC22;color:#EE99AC;border:1px solid #EE99AC55;">🧚 페어리</span></span><span class="mon-stats">합계 517</span></a>
+<a class="mon-row" href="../pokedex/pokemon-185-sudowoodo.html"><img src="https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm185.icon.png" alt="꼬지모" loading="lazy" class="mon-img" /><span class="mon-name">꼬지모</span><span class="mon-types"><span class="type-badge" style="background-color:#B8A03822;color:#B8A038;border:1px solid #B8A03855;">🪨 바위</span></span><span class="mon-stats">합계 515</span></a>
+
+
+    <div class="section-title">🔗 다른 타입 상성 보기</div>
+    <div class="type-chips"><a class="type-chip" href="type-normal.html">⚪ 노말</a> <a class="type-chip" href="type-fire.html">🔥 불꽃</a> <a class="type-chip" href="type-water.html">💧 물</a> <a class="type-chip" href="type-electric.html">⚡ 전기</a> <a class="type-chip" href="type-grass.html">🌿 풀</a> <a class="type-chip" href="type-ice.html">❄️ 얼음</a> <a class="type-chip" href="type-fighting.html">🥊 격투</a> <a class="type-chip" href="type-poison.html">☠️ 독</a> <a class="type-chip" href="type-ground.html">🏔️ 땅</a> <a class="type-chip" href="type-flying.html">🕊️ 비행</a> <a class="type-chip" href="type-psychic.html">🔮 에스퍼</a> <a class="type-chip" href="type-bug.html">🐛 벌레</a> <a class="type-chip" href="type-ghost.html">👻 고스트</a> <a class="type-chip" href="type-dragon.html">🐉 드래곤</a> <a class="type-chip" href="type-dark.html">🌑 악</a> <a class="type-chip" href="type-steel.html">⚙️ 강철</a> <a class="type-chip" href="type-fairy.html">🧚 페어리</a></div>
+
+    <div class="page-nav">
+      <a href="index.html" class="nav-link">&larr; 가이드 홈</a>
+      <a href="../pokemon.html" class="nav-link">포켓몬 사전 &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 포케써니 · 데이터 제공: <a href="https://pokemon-go-api.github.io" target="_blank" rel="noopener">Pokémon GO API</a> · 타입 상성: Pokémon GO 공식 배율</p>
+  </footer>
+</body>
+</html>

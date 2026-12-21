@@ -35,6 +35,7 @@ jobs:
 
           # 이벤트 랜딩 페이지 + 사이트맵 생성 (inject_data보다 먼저 실행)
           python3 generate_event_pages.py || echo "ERROR: generate_event_pages.py failed" >&2
+          python3 generate_guide_pages.py || echo "ERROR: generate_guide_pages.py failed" >&2
           python3 generate_sitemap.py || echo "ERROR: generate_sitemap.py failed" >&2
 
           echo "=== After fetch ===" >&2
@@ -53,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add stats.json recent_videos.json news.json events.json pokemon.json index.html events/ sitemap.xml
+          git add stats.json recent_videos.json news.json events.json pokemon.json index.html events/ guide/ sitemap.xml
           if git diff --cached --quiet; then
             echo "No data changes"
           else

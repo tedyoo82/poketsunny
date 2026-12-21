@@ -4,6 +4,18 @@
 
 ## 📅 2026-12-21 (오늘)
 
+### 데이터 가이드 페이지 (SEO)
+검색 유입용 데이터 가이드 23개 자동 생성 기능 추가 (`generate_guide_pages.py`)
+
+- **타입 상성표 18페이지** (`guide/type-*.html`)
+  - Pokémon GO 공식 배율 기준 (1.6배 / 0.625배 / 0.39배)
+  - 공격 관점 + 방어 관점 상성, 해당 타입 포켓몬 목록(포켓몬 사전 링크)
+- **스펙 랭킹 4페이지** (`guide/ranking-*.html`)
+  - 종합/공격력/방어력/체력 TOP 100
+- **가이드 허브** (`guide/index.html`) — 메인 내비게이션에 "가이드" 링크 추가
+- 사이트맵에 가이드 페이지 23개 추가 (총 1,060 URL)
+- `generate_pokemon_pages.py`의 악(다크) 타입 색상·이모지 누락 버그 수정
+
 ### 이벤트 랜딩 페이지 자동 생성 (SEO)
 이벤트별로 검색 유입용 전용 페이지를 자동 생성하는 기능 추가
 
@@ -193,6 +205,7 @@ PoketSunny/
 ├── pokemon.html            # 포켓몬 도감 페이지
 ├── pokedex/                # 개별 포켓몬 페이지 1,024개
 ├── events/                 # 이벤트 랜딩 페이지 (자동 생성)
+├── guide/                  # 데이터 가이드 페이지 (자동 생성)
 ├── script.js               # 클라이언트 사이드 스크립트
 ├── pokemon.js              # 도감 페이지 스크립트
 ├── styles.css              # 스타일 시트
@@ -202,6 +215,7 @@ PoketSunny/
 ├── fetch_events.py         # Pokémon GO 이벤트 크롤러
 ├── fetch_pokemon.py        # PokeAPI 포켓몬 데이터 Fetcher
 ├── generate_event_pages.py # 이벤트 랜딩 페이지 생성기
+├── generate_guide_pages.py # 데이터 가이드 페이지 생성기
 ├── inject_data.py          # JSON 데이터를 index.html에 임베드
 ├── generate_pokemon_pages.py  # 포켓몬 개별 페이지 생성기
 ├── generate_sitemap.py     # 사이트맵 생성기
