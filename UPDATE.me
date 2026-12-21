@@ -4,6 +4,15 @@
 
 ## 📅 2026-12-21 (오늘)
 
+### Firebase 게시판·방문자 카운터 복구
+게시판과 방문자 카운터가 전부 401(Permission denied)로 죽어있던 문제 해결
+
+- **원인**: Firebase Realtime Database 보안 규칙이 전체 차단 상태
+- **해결**: Firebase 콘솔에서 규칙 재게시 — `messages`·`visits` 경로만 공개
+  (루트 `/`는 잠금 유지 = 전체 공개보다 안전한 설계)
+- `database.rules.json` 추가 — 동작에 필요한 규칙을 저장소에 문서화
+- 복구 검증: 메시지 조회 200 OK (기존 메시지 1개 보존), 방문자 카운터 348회 정상
+
 ### 데이터 가이드 페이지 (SEO)
 검색 유입용 데이터 가이드 23개 자동 생성 기능 추가 (`generate_guide_pages.py`)
 
@@ -224,6 +233,7 @@ PoketSunny/
 ├── recent_videos.json      # 최근 영상 데이터 (자동 갱신)
 ├── events.json             # 이벤트 데이터 (자동 갱신)
 ├── pokemon.json            # 포켓몬 데이터 (자동 갱신)
+├── database.rules.json     # Firebase Realtime Database 보안 규칙 (참고 문서)
 ├── _headers                # GitHub Pages Cache-Control
 ├── CNAME                   # pokesunny.com 도메인
 ├── sitemap.xml             # SEO 사이트맵 (포켓몬 페이지 포함)
