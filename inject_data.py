@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """stats.json, recent_videos.json, news.json, events.json의 데이터를 index.html에 임베드."""
 import json
+import os
 import re
 import sys
 
@@ -34,6 +35,16 @@ def main():
     except Exception as e:
         print(f"events.json 읽기 실패: {e}", file=sys.stderr)
         events = []
+
+    # 이벤트별 로컬 랜딩 페이지가 있으면 localUrl 추가
+    # (generate_event_pages.py가 생성한 events/{slug}.html)
+    for ev in events:
+        url = ev.get("url", "")
+        if url:
+            slug = url.rstrip("/").split("/")[-1]
+            local_page = os.path.join("events", f"{slug}.html")
+            if os.path.exists(local_page):
+                ev["localUrl"] = f"/events/{slug}.html"
 
     # HTML 읽기
     with open("index.html", "r", encoding="utf-8") as f:

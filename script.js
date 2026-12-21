@@ -391,8 +391,10 @@
           displayName = deriveEventName(current.url) || displayName;
         }
 
+        var currentLink = current.localUrl || current.url;
+        var currentTarget = current.localUrl ? "" : ' target="_blank" rel="noopener"';
         nowEl.innerHTML =
-          '<a href="' + escapeHtml(current.url) + '" target="_blank" rel="noopener" class="event-now__card-link">' +
+          '<a href="' + escapeHtml(currentLink) + '"' + currentTarget + ' class="event-now__card-link">' +
           '<div class="event-now__name">' + escapeHtml(displayName) + '</div>' +
           '<div class="event-now__dates">현재 진행 중! ' + datesText + "</div></a>";
       } else {
@@ -450,9 +452,11 @@
       upcoming.forEach(function (ev) {
         var a = document.createElement("a");
         a.className = "event-row";
-        a.href = ev.url;
-        a.target = "_blank";
-        a.rel = "noopener";
+        a.href = ev.localUrl || ev.url;
+        if (!ev.localUrl) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
 
         var emoji = typeEmoji[ev.type] || "⚪";
         var datesText = "";

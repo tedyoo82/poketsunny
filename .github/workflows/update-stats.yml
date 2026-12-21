@@ -33,6 +33,10 @@ jobs:
           python3 fetch_events.py || echo "ERROR: fetch_events.py failed" >&2
           python3 fetch_pokemon.py || echo "ERROR: fetch_pokemon.py failed" >&2
 
+          # 이벤트 랜딩 페이지 + 사이트맵 생성 (inject_data보다 먼저 실행)
+          python3 generate_event_pages.py || echo "ERROR: generate_event_pages.py failed" >&2
+          python3 generate_sitemap.py || echo "ERROR: generate_sitemap.py failed" >&2
+
           echo "=== After fetch ===" >&2
           cat stats.json 2>/dev/null || echo "stats.json not found" >&2
           cat recent_videos.json 2>/dev/null || echo "recent_videos.json not found" >&2
@@ -43,13 +47,13 @@ jobs:
         run: |
           python3 inject_data.py
 
-      - name: Commit & push stats.json, recent_videos.json, news.json, events.json, pokemon.json & index.html
+      - name: Commit & push stats.json, recent_videos.json, news.json, events.json, pokemon.json, index.html, events/, sitemap.xml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add stats.json recent_videos.json news.json events.json pokemon.json index.html
+          git add stats.json recent_videos.json news.json events.json pokemon.json index.html events/ sitemap.xml
           if git diff --cached --quiet; then
             echo "No data changes"
           else
