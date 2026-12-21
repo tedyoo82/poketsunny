@@ -43,7 +43,7 @@ def extract_article_body(url: str) -> str:
             return ""
         content_area = html[content_start:content_start + 30000]
         # <p> 태그에서 텍스트 추출
-        paragraphs = re.findall(r'<p[^>]*>(.*?)</p>', content_area, re.DOTALL)
+        paragraphs = re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>', content_area, re.DOTALL)
         texts = []
         for p in paragraphs:
             text = html_util.unescape(re.sub(r'<[^>]+>', '', p).strip())
@@ -65,7 +65,7 @@ def extract_article_summary(url: str) -> str:
         if content_start == -1:
             return ""
         content_area = html[content_start:content_start + 15000]
-        paragraphs = re.findall(r'<p[^>]*>(.*?)</p>', content_area, re.DOTALL)
+        paragraphs = re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>', content_area, re.DOTALL)
         texts = []
         for p in paragraphs:
             text = html_util.unescape(re.sub(r'<[^>]+>', '', p).strip())

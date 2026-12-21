@@ -72,6 +72,62 @@ def fetch_html(url: str) -> str:
         return resp.read().decode("utf-8", errors="ignore")
 
 
+def extract_meta(html: str, prop: str) -> str:
+    """메타 태그 값 추출 — content/property 속성 순서가 뒤바뀐 경우까지 처리"""
+    m = re.search(
+        rf'<meta[^>]*\b(?:name|property)=["\']{prop}["\'][^>]*\bcontent=["\']([^"\']*)["\']',
+        html, re.DOTALL
+    )
+    if m:
+        return html_util.unescape(m.group(1))
+    m = re.search(
+        rf'<meta[^>]*\bcontent=["\']([^"\']*)["\'][^>]*\b(?:name|property)=["\']{prop}["\']',
+        html, re.DOTALL
+    )
+    if m:
+        return html_util.unescape(m.group(1))
+    return ""
+
+
+def extract_title(html: str) -> str:
+    """기사 제목 추출 — og:title → <title> → <h1> 순으로 시도"""
+    title = extract_meta(html, "og:title")
+    if not title:
+        m = re.search(r"<title[^>]*>(.*?)</title>", html, re.DOTALL)
+        if m:
+            title = html_util.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+    if not title:
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.DOTALL)
+        if m:
+            title = html_util.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+    # "— Pokémon GO" 접미사 제거
+    title = re.sub(r"\s*[—–-]\s*Pokémon GO\s*$", "", title).strip()
+    return title
+
+
+def content_area(html: str) -> str:
+    """기사 본문 영역만 추출 (내비게이션·푸터 제외)"""
+    idx = html.find("_content_")
+    if idx == -1:
+        return ""
+    return html[idx:idx + 30000]
+
+
+# 네비게이션 텍스트 마커 — 이 포함되면 깨진 항목으로 판단
+BROKEN_MARKERS = [
+    "이벤트모든 이벤트추천",
+    "에리어알림시즌",
+    "순위표스토어스토어",
+    "티켓코드 사용리워드 로드",
+]
+
+
+def is_broken_event(ev: dict) -> bool:
+    """스크래핑 버그로 깨진 이벤트 항목인지 판단"""
+    text = f"{ev.get('name', '')} {ev.get('summary', '')}"
+    return any(marker in text for marker in BROKEN_MARKERS)
+
+
 def classify_event(title: str, summary: str, content: str) -> str:
     """제목/내용에서 이벤트 타입 분류"""
     text = f"{title} {summary} {content}".lower()
@@ -94,6 +150,27 @@ def parse_dates(text: str) -> list:
 
 def normalize_date(date_str: str) -> str:
     """날짜를 YYYY-MM-DD 형식으로 정규화"""
+    normalized = _normalize_date_raw(date_str)
+    if not normalized:
+        return date_str
+
+    # 연도 없는 날짜("12월 5일", "12/05")는 올해로 가정 →
+    # 12월에 게시된 기사의 "1월 12일"은 내년을 의미하는 경우가 많으므로,
+    # 45일 이상 과거면 내년으로 보정
+    if re.match(r"\d{1,2}월\s*\d{1,2}일", date_str) or re.match(r"\d{1,2}/\d{1,2}$", date_str):
+        year = int(normalized[:4])
+        today = datetime.now(timezone.utc).date()
+        try:
+            d = datetime.strptime(normalized, "%Y-%m-%d").date()
+            if (today - d).days > 45:
+                normalized = f"{year + 1}{normalized[4:]}"
+        except ValueError:
+            pass
+
+    return normalized
+
+
+def _normalize_date_raw(date_str: str) -> str:
     # 2026년 12월 5일 → 2026-12-05
     m = re.match(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일", date_str)
     if m:
@@ -132,19 +209,21 @@ def extract_event_info(html: str, url: str) -> dict:
         print(f"  [warn] failed to fetch body: {e}", file=sys.stderr)
         return {}
 
-    # 텍스트 추출
-    text = re.sub(r'<[^>]+>', ' ', content)
+    # 제목 — og:title → <title> → <h1> 순 (이 페이지들은 <h1>이 없음)
+    title = extract_title(content)
+
+    # 본문 영역만 사용 (내비게이션·푸터 텍스트 제외)
+    area = content_area(content)
+    if not area:
+        area = content
+
+    # 텍스트 추출 (본문 영역만)
+    text = re.sub(r'<[^>]+>', ' ', area)
     text = html_util.unescape(text)
 
-    # 제목 추출
-    title_match = re.search(r'<h1[^>]*>(.*?)</h1>', content, re.DOTALL)
-    title = ""
-    if title_match:
-        title = html_util.unescape(re.sub(r'<[^>]+>', '', title_match.group(1)).strip())
-
-    # 요약 추출
+    # 요약 추출 — <p(?:\s[^>]*)?> : <picture>/<path> 오탐 방지
     summary = ""
-    para_matches = re.findall(r'<p[^>]*>(.*?)</p>', content, re.DOTALL)
+    para_matches = re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>', area, re.DOTALL)
     for p in para_matches:
         t = html_util.unescape(re.sub(r'<[^>]+>', '', p).strip())
         if t and len(t) > 30:
@@ -154,19 +233,21 @@ def extract_event_info(html: str, url: str) -> dict:
     # 이벤트 타입 분류
     event_type = classify_event(title, summary, text)
 
-    # 날짜 추출
+    # 날짜 추출 — 본문 영역에서만 (푸터의 무관한 날짜 제외)
     raw_dates = parse_dates(f"{title} {summary} {text}")
     dates = []
-    for d in raw_dates[:3]:  # 최대 3개 날짜
+    for d in raw_dates:
         normalized = normalize_date(d)
-        if normalized and not normalized.startswith("00"):
+        if normalized and not normalized.startswith("00") and normalized not in dates:
             dates.append(normalized)
+    dates = sorted(dates)[:5]  # 오름차순 정렬, 최대 5개
 
-    # 이미지 추출
-    image = ""
-    img_match = re.search(r'<img[^>]*src=["\']([^"\']+)["\']', content)
-    if img_match:
-        image = img_match.group(1)
+    # 이미지 — og:image 우선 (모든 기사에 같은 이미지가 나오는 버그 방지)
+    image = extract_meta(content, "og:image")
+    if not image:
+        img_match = re.search(r'<img[^>]*src=["\']([^"\']+)["\']', area)
+        if img_match:
+            image = img_match.group(1)
 
     # 이벤트명 정리
     event_name = title
@@ -227,7 +308,7 @@ def is_event_article(item: dict, title: str = "", content: str = "") -> bool:
 def main():
     print("Fetching Pokémon GO events from news...", file=sys.stderr)
 
-    # 기존 이벤트 로드
+    # 기존 이벤트 로드 (깨진 항목은 다시 수집 대상에 포함)
     existing = []
     try:
         with open("events.json", "r", encoding="utf-8") as f:
@@ -235,6 +316,11 @@ def main():
         print(f"Loaded {len(existing)} existing events", file=sys.stderr)
     except (FileNotFoundError, json.JSONDecodeError):
         print("No existing events.json — starting fresh", file=sys.stderr)
+
+    broken_urls = {e["url"] for e in existing if is_broken_event(e)}
+    if broken_urls:
+        print(f"Found {len(broken_urls)} broken events — will re-fetch", file=sys.stderr)
+        existing = [e for e in existing if e["url"] not in broken_urls]
 
     # 뉴스 페이지에서 기사 링크 추출
     html = fetch_html(NEWS_URL)
@@ -245,7 +331,7 @@ def main():
     events = []
     for item in items:
         url = item["url"]
-        # 기존 이벤트와 중복 체크
+        # 기존 이벤트와 중복 체크 (깨진 항목은 이미 removed → 다시 수집됨)
         if any(e["url"] == url for e in existing):
             continue
         if len(events) >= MAX_EVENTS:
