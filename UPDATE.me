@@ -2,7 +2,55 @@
 
 ---
 
-## 📅 2026-11-14 (오늘)
+## 📅 2026-12-21 (오늘)
+
+### 이벤트 캘린더 파싱 버그 수정
+이벤트 캘린더의 모든 항목이 "GO 와일드 에리어알림시즌이벤트..."와 동일한
+깨진 텍스트로 표시되던 문제 해결 (`fetch_events.py`)
+
+- **제목 추출 실패** — pokemongo.com 기사 페이지에 `<h1>`이 없음
+  → `og:title` 메타태그에서 추출 ("— Pokémon GO" 접미사 제거)
+- **요약 오염** — `<p[^>]*>` 정규식이 `<picture>`/`<path>`(SVG)까지 매칭
+  → `<p(?:\s[^>]*)?>`로 수정 (`fetch_news.py`에도 동일 적용)
+- **본문 분리 없음** — 전체 HTML에서 추출해 내비게이션·푸터 텍스트가 섞임
+  → `_content_` 기준 본문 영역만 사용
+- **이미지 중복** — 모든 기사에 같은 배너 이미지
+  → `og:image` 메타태그에서 각 기사 고유 이미지 추출
+- **날짜 오류** — 푸터의 무관한 날짜가 추출되고, 연도 없는 날짜("1월 12일")가
+  과거로 정규화되던 문제
+  → 본문에서만 추출 + 오름차순 정렬 + 중복 제거 + 45일 이상 과거면 내년 보정
+- **깨진 항목 영구 잔존** — 기존 이벤트는 재수집되지 않던 문제
+  → `BROKEN_MARKERS`로 깨진 항목 감지 시 자동 재수집
+- GitHub Actions 워크플로우 수동 실행으로 정상 동작 검증 완료
+
+### 기타
+- `.gitignore` 추가 (`__pycache__/`, `*.pyc`)
+
+---
+
+## 📅 2026-11-22 ~ 11-27
+
+### 포켓몬 도감 (1,024마리)
+- `fetch_pokemon.py` — PokeAPI 기반 포켓몬 데이터 수집 (`pokemon.json`)
+- `pokemon.html` / `pokemon.js` — 도감 페이지 (한국어 이름·타입, Home Art 스프라이트)
+- `generate_pokemon_pages.py` — 개별 포켓몬 페이지 1,024개 생성 (`pokedex/`)
+- 카드 클릭 시 개별 페이지로 이동, PokeAPI Home Art 이미지로 교체
+
+### 이벤트 캘린더
+- `fetch_events.py` — pokemongo.com/ko 뉴스에서 이벤트 추출 (`events.json`)
+- NOW EVENT 카드에 현재 진행 중 이벤트 표시
+
+### 통계·게시판
+- 방문자 카운터를 Firebase Realtime Database로 이전
+- 통계에 어제 대비 증감 표시 (↑ 증가 / ↓ 감소)
+
+### SEO
+- `generate_sitemap.py` — 사이트맵에 포켓몬 페이지 1,024개 추가
+- canonical / og:url을 실제 페이지 파일명(slugified)으로 수정
+
+---
+
+## 📅 2026-11-14
 
 ### 뉴스 소스 한국어로 전환
 -pokemongo.com/ko/news 크롤링 스크립트(`fetch_news.py`) 제작
@@ -130,17 +178,27 @@
 PoketSunny/
 ├── index.html              # 메인 페이지
 ├── news-detail.html        # 뉴스 상세 페이지
+├── pokemon.html            # 포켓몬 도감 페이지
+├── pokedex/                # 개별 포켓몬 페이지 1,024개
 ├── script.js               # 클라이언트 사이드 스크립트
+├── pokemon.js              # 도감 페이지 스크립트
 ├── styles.css              # 스타일 시트
 ├── fetch_news.py           # pokemongo.com/ko/news 크롤러
-├── fetch_stats.py          # YouTube Data API v3 통계Fetcher
+├── fetch_stats.py          # YouTube Data API v3 통계 Fetcher
 ├── fetch_videos.py         # YouTube 최근 영상 크롤러
+├── fetch_events.py         # Pokémon GO 이벤트 크롤러
+├── fetch_pokemon.py        # PokeAPI 포켓몬 데이터 Fetcher
+├── inject_data.py          # JSON 데이터를 index.html에 임베드
+├── generate_pokemon_pages.py  # 포켓몬 개별 페이지 생성기
+├── generate_sitemap.py     # 사이트맵 생성기
 ├── news.json               # 뉴스 데이터 (자동 갱신)
 ├── stats.json              # YouTube 채널 통계 (자동 갱신)
 ├── recent_videos.json      # 최근 영상 데이터 (자동 갱신)
+├── events.json             # 이벤트 데이터 (자동 갱신)
+├── pokemon.json            # 포켓몬 데이터 (자동 갱신)
 ├── _headers                # GitHub Pages Cache-Control
 ├── CNAME                   # pokesunny.com 도메인
-├── sitemap.xml             # SEO 사이트맵
+├── sitemap.xml             # SEO 사이트맵 (포켓몬 페이지 포함)
 ├── robots.txt              # 검색 엔진 로봇 지침
 ├── naver2d9b18356a8efadc744ddad4dab33efa.html  # Naver 인증
 ├── promo/                  # SNS 홍보 자료
@@ -159,16 +217,17 @@ PoketSunny/
 - **게시판**: Firebase Realtime Database
 - **방문자 카운터**: countapi.mileshilliard.com
 - **YouTube API**: Data API v3
-- **뉴스 소스**: pokemongo.com/ko/news
+- **뉴스·이벤트 소스**: pokemongo.com/ko
+- **포켓몬 데이터**: PokeAPI (한국어 매핑)
 
 ---
 
 ## 🚀 향후 계획 (토의 중)
 
 1. **라이딩 팀 빌더** — Pokemon GO 라이딩 매칭
-2. **이벤트 캘린더** — Pokemon GO 이벤트 일정
-3. **포켓몬 데이터베이스** — 포켓몬 정보 조회
+2. ~~**이벤트 캘린더** — Pokemon GO 이벤트 일정~~ ✅ 완료 (2026-11-22)
+3. ~~**포켓몬 데이터베이스** — 포켓몬 정보 조회~~ ✅ 완료 (2026-11-23)
 
 ---
 
-*최종 업데이트: 2026-11-14*
+*최종 업데이트: 2026-12-21*
