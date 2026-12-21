@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "messages": {
+      ".read": true,
+      ".write": true
+    },
+    "visits": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
