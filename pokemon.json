@@ -43143,15 +43143,32 @@
       "hasGigantamax": false,
       "evolutions": [],
       "quickMoves": [
-        "TACKLE_FAST",
+        "SHADOW_CLAW_FAST",
+        "BITE_FAST",
+        "AIR_SLASH_FAST",
+        "SNARL_FAST",
+        "ICE_FANG_FAST",
+        "THUNDER_FANG_FAST",
+        "FIRE_FANG_FAST",
         "TAKE_DOWN_FAST",
-        "BITE_FAST"
+        "METAL_SOUND_FAST"
       ],
       "cinematicMoves": [
-        "TRI_ATTACK",
+        "FLAMETHROWER",
+        "SURF",
+        "ICE_BEAM",
+        "THUNDERBOLT",
+        "PSYCHIC_FANGS",
+        "POISON_FANG",
+        "ROCK_SLIDE",
+        "DRAGON_CLAW",
         "IRON_HEAD",
+        "X_SCISSOR",
+        "SHADOW_BALL",
+        "TRI_ATTACK",
+        "CRUNCH",
         "AERIAL_ACE",
-        "X_SCISSOR"
+        "MULTI_ATTACK_NORMAL"
       ],
       "eliteQuickMoves": [],
       "eliteCinematicMoves": [],
